@@ -52,29 +52,11 @@ Overdue chapters are prioritised first, followed by earliest target completion d
 - **XSS-safe**: All user-provided strings are rendered via `textContent`, never unsanitised `innerHTML`.
 - **Full control**: Includes a one-click **Reset All Data** option in Settings. Note that clearing browser storage will remove saved data.
 
-## Local Usage
 
-1. Clone or download the repository.
-2. Open `index.html` directly in any modern web browser. No build step or server required.
-
-## GitHub Pages Deployment
-
-1. Push the repository to GitHub (`main` branch, root directory).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-4. Your app will be live at `https://<username>.github.io/<repo-name>/`.
 
 ## Known Limitations
 
 - Data is stored per-browser and per-device (no cloud sync).
 - Official CBSE examination dates are not bundled; students enter their own dates or use Demo Mode.
 
-## Manual Testing Checklist
 
-- [ ] Open `index.html` in a browser and verify zero console errors.
-- [ ] Complete or skip onboarding, or load Demo Mode.
-- [ ] Add, edit, and delete an examination; verify live countdowns.
-- [ ] Toggle chapter completion and verify subject/overall progress and Today plan update.
-- [ ] Export `.ics` calendar file and verify it opens in a calendar app.
-- [ ] Refresh the page and confirm data persists.
-- [ ] Test responsive layout at 360px, 768px, 1024px, and 1440px.
