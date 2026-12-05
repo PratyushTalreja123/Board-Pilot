@@ -1,6 +1,8 @@
-# BoardPilot
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/fd0cf123-6a87-4887-a8b6-aba88496d7ae" /># BoardPilot
 
 **Your exams. Your plan. Your future.**
+livelink: https://pratyushtalreja123.github.io/Board-Pilot/
+
 
 BoardPilot is a lightweight, privacy-first examination management and adaptive preparation platform designed for senior secondary students (Grades 11–12, with CBSE Class XII presets).
 
