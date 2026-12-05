@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BoardPilot — Intelligent examination management and adaptive preparation platform for senior secondary students.">
+  <title>BoardPilot — Your exams. Your plan. Your future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="storage-warning" class="storage-banner hidden" role="alert">
+    <span>LocalStorage is unavailable. Changes are stored in memory only and will not survive a page refresh.</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">BoardPilot</span>
+          <span class="brand-tag">Class XII Command</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktop-nav">
+        <button type="button" class="nav-item active" data-view="overview" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-view="examinations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Examinations</span>
+        </button>
+        <button type="button" class="nav-item" data-view="preparation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Preparation</span>
+        </button>
+        <button type="button" class="nav-item" data-view="today">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Today</span>
+        </button>
+        <button type="button" class="nav-item" data-view="calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendar</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Local-only storage</span>
+        </div>
+        <button type="button" id="open-demo-btn" class="btn btn-ghost btn-sm">Load Demo Data</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Overview</h1>
+          <p id="view-subtitle" class="subtitle">Your exams. Your plan. Your future.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="xp-pill" id="xp-badge" aria-label="Experience Points">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="xp-value">0 XP</span>
+          </div>
+          <div class="focus-mini" id="focus-timer-widget" aria-label="Focus Timer">
+            <span class="focus-mode-badge" id="timer-mode-badge">25m Study</span>
+            <span class="focus-clock" id="timer-display">25:00</span>
+            <button type="button" id="timer-toggle-btn" class="btn btn-sm btn-primary" aria-label="Start or pause timer">Start</button>
+            <button type="button" id="timer-reset-btn" class="btn btn-sm btn-ghost" aria-label="Reset timer">Reset</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- View: Overview -->
+      <section id="view-overview" class="view active" aria-labelledby="view-title">
+        <div class="bento-grid">
+          <article class="card hero-countdown-card span-2">
+            <div class="card-header">
+              <span class="badge badge-purple">Next Examination</span>
+              <span id="next-exam-date-label" class="muted"></span>
+            </div>
+            <div id="next-exam-content" class="hero-countdown-body"></div>
+          </article>
+
+          <article class="card stat-card">
+            <div class="card-header">
+              <span class="muted">Overall Readiness</span>
+              <span class="badge badge-cyan" id="overall-progress-badge">0%</span>
+            </div>
+            <div class="stat-value" id="overall-progress-value">0%</div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="overall-progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="stat-note" id="overall-chapters-count">0 of 0 chapters completed</p>
+            <p class="micro-disclaimer">Readiness reflects syllabus completion, not predicted marks.</p>
+          </article>
+
+          <article class="card stat-card">
+            <div class="card-header">
+              <span class="muted">Upcoming Exams</span>
+            </div>
+            <div class="stat-value" id="upcoming-exams-count">0</div>
+            <p class="stat-note" id="pending-chapters-count">0 pending chapters</p>
+          </article>
+
+          <article class="card span-2">
+            <div class="card-header">
+              <h2>Today's Adaptive Study Plan</h2>
+              <button type="button" class="btn btn-ghost btn-sm" data-nav-jump="today">Open Today View</button>
+            </div>
+            <div id="overview-today-list" class="stack-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Smart Warnings</h2>
+            </div>
+            <div id="overview-warnings-list" class="stack-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Subject Readiness</h2>
+              <button type="button" class="btn btn-ghost btn-sm" data-nav-jump="preparation">Manage</button>
+            </div>
+            <div id="overview-subjects-list" class="stack-list"></div>
+          </article>
+
+          <article class="card span-2">
+            <div class="card-header">
+              <h2>Upcoming Academic Events</h2>
+              <button type="button" class="btn btn-ghost btn-sm" data-nav-jump="calendar">Full Calendar</button>
+            </div>
+            <div id="overview-events-list" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- View: Examinations -->
+      <section id="view-examinations" class="view" hidden>
+        <div class="exam-section-header">
+          <div class="exam-section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h2>Your examinations</h2>
+          </div>
+          <button type="button" id="add-exam-btn" class="btn btn-primary">+ Add examination</button>
+        </div>
+        <div id="exams-list" class="exam-rows-container"></div>
+      </section>
+
+      <!-- View: Preparation -->
+      <section id="view-preparation" class="view" hidden>
+        <div class="view-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter chapters">
+            <button type="button" class="btn btn-sm btn-secondary active" data-chapter-filter="all">All</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-chapter-filter="pending">Pending</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-chapter-filter="overdue">Overdue</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-chapter-filter="completed">Completed</button>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="add-subject-btn" class="btn btn-secondary">+ Add Subject</button>
+            <button type="button" id="add-chapter-btn" class="btn btn-primary">+ Add Chapter</button>
+          </div>
+        </div>
+        <div id="preparation-subjects-grid" class="subjects-grid"></div>
+      </section>
+
+      <!-- View: Today -->
+      <section id="view-today" class="view" hidden>
+        <div class="view-toolbar">
+          <div>
+            <p class="muted">Rule-based daily study plan tailored to your exam dates, overdue chapters, and available time.</p>
+          </div>
+          <div class="toolbar-actions">
+            <label class="inline-field">
+              <span>Daily Study (mins):</span>
+              <input type="number" id="today-minutes-input" min="15" max="720" step="15" value="180">
+            </label>
+          </div>
+        </div>
+        <div id="today-summary-banner" class="card mb-1"></div>
+        <div id="today-tasks-list" class="stack-list"></div>
+      </section>
+
+      <!-- View: Calendar -->
+      <section id="view-calendar" class="view" hidden>
+        <div class="view-toolbar">
+          <p class="muted">Chronological timeline of examinations, practicals, pre-boards, and academic milestones.</p>
+          <div class="toolbar-actions">
+            <button type="button" id="export-ics-btn" class="btn btn-secondary">Export .ics</button>
+            <button type="button" id="add-event-btn" class="btn btn-primary">+ Add Event</button>
+          </div>
+        </div>
+        <div id="calendar-timeline" class="stack-list"></div>
+      </section>
+
+      <!-- View: Settings -->
+      <section id="view-settings" class="view" hidden>
+        <div class="settings-grid">
+          <article class="card">
+            <h2>Academic Profile</h2>
+            <form id="settings-form" class="form-stack">
+              <label class="field">
+                <span>Your Name (optional)</span>
+                <input type="text" id="setting-name" maxlength="40" placeholder="e.g., Aarav">
+              </label>
+              <label class="field">
+                <span>Board</span>
+                <select id="setting-board">
+                  <option value="CBSE">CBSE</option>
+                  <option value="ISC">ISC</option>
+                  <option value="State Board">State Board</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Class</span>
+                <select id="setting-class">
+                  <option value="Class XII">Class XII</option>
+                  <option value="Class XI">Class XI</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Stream</span>
+                <select id="setting-stream">
+                  <option value="Science">Science</option>
+                  <option value="Commerce">Commerce</option>
+                  <option value="Humanities">Humanities</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Daily Available Study Time (minutes)</span>
+                <input type="number" id="setting-daily-minutes" min="15" max="720" step="15" required>
+              </label>
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>CBSE Class XII Presets</h2>
+            <p class="muted">Quickly add standard CBSE Class XII subjects with preconfigured chapter lists.</p>
+            <button type="button" id="open-presets-btn" class="btn btn-secondary mt-1">Select CBSE Subjects</button>
+          </article>
+
+          <article class="card">
+            <h2>Privacy &amp; Data Control</h2>
+            <p class="muted">All data is stored locally in your browser's LocalStorage. No data is transmitted to external servers. Clearing browser data will remove your saved schedule.</p>
+            <div class="button-row mt-1">
+              <button type="button" id="load-demo-settings-btn" class="btn btn-secondary">Load Demo Data</button>
+              <button type="button" id="reset-data-btn" class="btn btn-danger">Reset All Data</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <button type="button" class="mobile-nav-item active" data-view="overview">Overview</button>
+      <button type="button" class="mobile-nav-item" data-view="examinations">Exams</button>
+      <button type="button" class="mobile-nav-item" data-view="preparation">Prep</button>
+      <button type="button" class="mobile-nav-item" data-view="today">Today</button>
+      <button type="button" class="mobile-nav-item" data-view="calendar">Calendar</button>
+      <button type="button" class="mobile-nav-item" data-view="settings">Settings</button>
+    </nav>
+  </div>
+
+  <!-- Modal Dialogs -->
+  <dialog id="exam-dialog" class="modal" aria-labelledby="exam-dialog-title">
+    <form id="exam-form" method="dialog" class="modal-box">
+      <h2 id="exam-dialog-title">Add Examination</h2>
+      <input type="hidden" id="exam-id">
+      <label class="field">
+        <span>Subject</span>
+        <select id="exam-subject" required></select>
+      </label>
+      <label class="field">
+        <span>Examination Date</span>
+        <input type="date" id="exam-date" required>
+      </label>
+      <label class="field">
+        <span>Examination Time</span>
+        <input type="time" id="exam-time" value="10:30" required>
+      </label>
+      <label class="field">
+        <span>Notes (optional)</span>
+        <input type="text" id="exam-notes" maxlength="120" placeholder="e.g., Centre code, reporting time">
+      </label>
+      <p id="exam-form-error" class="form-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="exam-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Examination</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="subject-dialog" class="modal" aria-labelledby="subject-dialog-title">
+    <form id="subject-form" method="dialog" class="modal-box">
+      <h2 id="subject-dialog-title">Add Subject</h2>
+      <label class="field">
+        <span>Subject Name</span>
+        <input type="text" id="subject-name" maxlength="60" required placeholder="e.g., Physics">
+      </label>
+      <label class="field">
+        <span>Difficulty Level</span>
+        <select id="subject-difficulty">
+          <option value="Easy">Easy</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Accent Colour</span>
+        <input type="color" id="subject-color" value="#8B5CF6">
+      </label>
+      <p id="subject-form-error" class="form-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="subject-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Subject</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="chapter-dialog" class="modal" aria-labelledby="chapter-dialog-title">
+    <form id="chapter-form" method="dialog" class="modal-box">
+      <h2 id="chapter-dialog-title">Add Chapter</h2>
+      <input type="hidden" id="chapter-id">
+      <label class="field">
+        <span>Subject</span>
+        <select id="chapter-subject" required></select>
+      </label>
+      <label class="field">
+        <span>Chapter / Topic Name</span>
+        <input type="text" id="chapter-name" maxlength="100" required placeholder="e.g., Electrostatics">
+      </label>
+      <label class="field">
+        <span>Target Completion Date</span>
+        <input type="date" id="chapter-target-date" required>
+      </label>
+      <p id="chapter-form-error" class="form-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="chapter-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Chapter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="event-dialog" class="modal" aria-labelledby="event-dialog-title">
+    <form id="event-form" method="dialog" class="modal-box">
+      <h2 id="event-dialog-title">Add Academic Event</h2>
+      <input type="hidden" id="event-id">
+      <label class="field">
+        <span>Event Title</span>
+        <input type="text" id="event-title" maxlength="80" required placeholder="e.g., Physics Practical Exam">
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <select id="event-category">
+          <option value="Practical Examination">Practical Examination</option>
+          <option value="Admit Card Release">Admit Card Release</option>
+          <option value="Pre-Board Examination">Pre-Board Examination</option>
+          <option value="Revision Deadline">Revision Deadline</option>
+          <option value="Result Day">Result Day</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Date</span>
+        <input type="date" id="event-date" required>
+      </label>
+      <label class="field">
+        <span>Time (optional)</span>
+        <input type="time" id="event-time">
+      </label>
+      <label class="field">
+        <span>Notes (optional)</span>
+        <input type="text" id="event-notes" maxlength="120">
+      </label>
+      <p id="event-form-error" class="form-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="event-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="presets-dialog" class="modal" aria-labelledby="presets-dialog-title">
+    <form id="presets-form" method="dialog" class="modal-box modal-wide">
+      <h2 id="presets-dialog-title">CBSE Class XII Subject Presets</h2>
+      <p class="muted">Select your subjects to add them with preconfigured chapter lists.</p>
+      <div id="presets-checkboxes" class="presets-grid"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="presets-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Selected Subjects</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Onboarding Dialog -->
+  <dialog id="onboarding-dialog" class="modal modal-wide modal-personalise" aria-labelledby="onboarding-title">
+    <form id="onboarding-form" method="dialog" class="modal-box">
+      <div class="modal-eyebrow">BOARDPILOT • PERSONALISE</div>
+      <h2 id="onboarding-title" class="modal-hero-title">Choose your subjects</h2>
+      <p class="muted" style="margin: 0;">Select the subjects you study. You can change these later.</p>
+
+      <div class="onboard-meta-row">
+        <label class="field">
+          <span>Your Name (optional)</span>
+          <input type="text" id="onboard-name" maxlength="40" placeholder="Enter your first name">
+        </label>
+        <label class="field">
+          <span>Board</span>
+          <select id="onboard-board">
+            <option value="CBSE">CBSE</option>
+            <option value="ISC">ISC</option>
+            <option value="State Board">State Board</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Class</span>
+          <select id="onboard-class">
+            <option value="Class XII">Class XII</option>
+            <option value="Class XI">Class XI</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Daily Mins</span>
+          <input type="number" id="onboard-minutes" min="30" max="720" step="15" value="180" required>
+        </label>
+      </div>
+
+      <div id="onboard-presets" class="presets-grid presets-grid-3col"></div>
+
+      <div class="modal-footer-bar">
+        <span class="micro-disclaimer" style="margin: 0;">Chapter templates are editable. Sample dates are not official.</span>
+        <div class="modal-actions" style="margin-top: 0;">
+          <button type="button" id="onboard-demo-btn" class="btn btn-secondary">Load Demo</button>
+          <button type="button" id="onboard-skip-btn" class="btn btn-ghost">Keep current setup</button>
+          <button type="submit" class="btn btn-primary">Save subjects</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
