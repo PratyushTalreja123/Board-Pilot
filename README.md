@@ -1,4 +1,4 @@
-<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/fd0cf123-6a87-4887-a8b6-aba88496d7ae" /># BoardPilot
+BoardPilot
 
 **Your exams. Your plan. Your future.**
 livelink: https://pratyushtalreja123.github.io/Board-Pilot/
